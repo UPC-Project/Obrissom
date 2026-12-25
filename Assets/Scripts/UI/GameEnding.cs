@@ -2,32 +2,20 @@ using System.Collections;
 using Obrissom.Audio;
 using Obrissom.Player;
 using TMPro;
-using Unity.Cinemachine;
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.Playables;
 using UnityEngine.UI;
 
 namespace Obrissom.UI
 {
     /// <summary>
-    /// End of the game. When the Mantis falls it plays the closing cinematic (a Timeline, like the lobby one)
-    /// and then lets each player leave the world or keep playing. Runs locally on every player.
+    /// End of the game. When the Mantis falls it shows the ending panel
+    /// letting each player leave the world or keep playing. Runs locally on every player.
     /// </summary>
     public class GameEnding : MonoBehaviour
     {
-        [SerializeField] private PlayableDirector _director;
-        [Tooltip("Cinematic cameras, turned on only while the ending plays.")]
-        [SerializeField] private GameObject _cameras;
         [Tooltip("Seconds after the boss dies, so the victory banner is seen first.")]
         [SerializeField] private float _startDelay = 4f;
-
-        [Header("Fade between the church and the village")]
-        [Tooltip("Timeline time where the church shot ends and the village shot starts.")]
-        [SerializeField] private float _cutTime = 6f;
-        [SerializeField] private float _fadeToBlack = 0.6f;
-        [SerializeField] private float _blackHold = 0.4f;
-        [SerializeField] private float _fadeFromBlack = 1.5f;
 
         [Header("Panel")]
         [SerializeField] private TMP_FontAsset _font;
@@ -44,8 +32,6 @@ namespace Obrissom.UI
 
         private bool _played;
         private GameObject _panel;
-        private GameObject _fadeCanvas;
-        private Image _fade;
         private HudToggle _hud;
         private bool _hudWasVisible;
         private Behaviour[] _playerControls;
@@ -54,7 +40,7 @@ namespace Obrissom.UI
         // Called on every player when the Mantis dies (MantisBoss.ShowVictoryRpc)
         public void Play()
         {
-            if (_played || _director == null) return;
+            if (_played) return;
             _played = true;
             StartCoroutine(PlayRoutine());
         }
@@ -65,71 +51,28 @@ namespace Obrissom.UI
 
             SetPlayerControl(false);
             SetHudVisible(false);
-            if (_cameras != null) _cameras.SetActive(true);
-            BindLocalCamera();
-
-            _director.time = 0;
-            _director.Play();
-            CreateFade();
-
-            // The timeline holds its last shot until the player picks an option
-            float elapsed = 0f;
-            while (elapsed < _director.duration)
-            {
-                elapsed += Time.deltaTime;
-                _fade.color = new Color(0f, 0f, 0f, FadeAlpha((float)_director.time));
-                yield return null;
-            }
-            _fade.color = Color.clear;
             ShowPanel();
-        }
-
-        // Black screen between the shots: fades in before the cut, holds, then fades away on the village
-        private float FadeAlpha(float time)
-        {
-            float start = _cutTime - _fadeToBlack;
-            if (time < start) return 0f;
-            if (time < _cutTime) return (time - start) / Mathf.Max(_fadeToBlack, 0.01f);
-            if (time < _cutTime + _blackHold) return 1f;
-            return 1f - Mathf.Clamp01((time - _cutTime - _blackHold) / Mathf.Max(_fadeFromBlack, 0.01f));
-        }
-
-        // The cinematic track drives this player's own camera brain (each player prefab has one)
-        private void BindLocalCamera()
-        {
-            CinemachineBrain brain = Camera.main != null ? Camera.main.GetComponent<CinemachineBrain>() : null;
-            if (brain == null) brain = FindAnyObjectByType<CinemachineBrain>();
-            if (brain == null || _director.playableAsset == null) return;
-
-            foreach (PlayableBinding output in _director.playableAsset.outputs)
-            {
-                if (output.outputTargetType == typeof(CinemachineBrain))
-                    _director.SetGenericBinding(output.sourceObject, brain);
-            }
         }
 
         // OPTIONS
 
         private void LeaveWorld()
         {
-            CloseCinematic();
+            ClosePanel();
             if (LobbyNetworking.Instance != null) _ = LobbyNetworking.Instance.LeaveLobby();
             else Debug.LogWarning("[GameEnding] No LobbyNetworking in the game, can't leave the world.");
         }
 
         private void KeepPlaying()
         {
-            CloseCinematic();
+            ClosePanel();
             SetPlayerControl(true);
             SetHudVisible(true);
         }
 
-        private void CloseCinematic()
+        private void ClosePanel()
         {
             if (_panel != null) Destroy(_panel);
-            if (_fadeCanvas != null) Destroy(_fadeCanvas);
-            _director.Stop();
-            if (_cameras != null) _cameras.SetActive(false);
         }
 
         // PLAYER
@@ -207,16 +150,6 @@ namespace Obrissom.UI
 
             if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsHost)
                 CreateText("Host Warning", _hostWarning, 22f, new Vector2(0f, -145f), new Vector2(700f, 40f), content);
-        }
-
-        // Own canvas under the final panel, so the panel always draws on top
-        private void CreateFade()
-        {
-            _fadeCanvas = new GameObject("Game Ending Fade", typeof(RectTransform));
-            Canvas canvas = _fadeCanvas.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 99;
-            _fade = CreateFullScreen("Black", _fadeCanvas.transform, Color.clear);
         }
 
         private Image CreateFullScreen(string name, Transform parent, Color color)
