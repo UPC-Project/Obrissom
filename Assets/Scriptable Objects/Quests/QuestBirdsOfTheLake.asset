@@ -14,8 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestTemplate
   questId: P-04
   title: Birds of the Lake
-  offerDescription: 'The picozapatos have gone wild around the forest lake. Defeat 6 of them.'
-  completedDescription: 'The lake is safe again. The farmer sent word: wasps are attacking the farm now!'
+  offerDescription: The picozapatos have gone wild around the forest lake. Defeat
+    6 of them.
+  completedDescription: 'Try to combine the reward with some items, check your crafting.
+
+    The
+    lake is safe again. The farmer sent word: wasps are attacking the farm now!'
   type: 0
   isShared: 1
   requiredLevel: 1
@@ -32,4 +36,6 @@ MonoBehaviour:
     targetNPC: 
   reward:
     experienceReward: 300
-    items: []
+    items:
+    - item: {fileID: 11400000, guid: 7fb055ca358117b4c8dda44e1ed7512c, type: 2}
+      amount: 3

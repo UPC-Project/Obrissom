@@ -44,6 +44,8 @@ namespace Obrissom.UI
         [SerializeField] private GameObject _disconnectPanel;
         [SerializeField] private TextMeshProUGUI _warningText;
 
+        private bool _layoutRebuilt;
+
         // Start, not Awake: AudioMixer.SetFloat is ignored before the mixer is ready
         private void Start()
         {
@@ -77,9 +79,15 @@ namespace Obrissom.UI
             PlayerPrefs.Save();
         }
 
-        public void TogglePanel() 
+        public void TogglePanel()
         {
-            _panel.SetActive(!_panel.activeSelf);
+            bool open = !_panel.activeSelf;
+            if (open && !_layoutRebuilt)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(_panel.GetComponent<RectTransform>());
+                _layoutRebuilt = true;
+            }
+            _panel.SetActive(open);
         }
 
         private void OnToggleSettings(InputAction.CallbackContext context)

@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestTemplate
   questId: P-09
   title: The Spectre Warden
-  offerDescription: 'A Spectre Warden roams the forest clearing southeast of the lake. Defeat it before you go near the church.'
-  completedDescription: 'You are ready now. Ask me about the church.'
+  offerDescription: A Spectre Warden roams the forest clearing southeast of the lake.
+    Defeat it before you go near the church.
+  completedDescription: You are ready now. Ask me about the church.
   type: 0
   isShared: 1
   requiredLevel: 1
@@ -32,4 +33,6 @@ MonoBehaviour:
     targetNPC: 
   reward:
     experienceReward: 300
-    items: []
+    items:
+    - item: {fileID: 11400000, guid: 7fb055ca358117b4c8dda44e1ed7512c, type: 2}
+      amount: 2
