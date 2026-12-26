@@ -44,6 +44,7 @@ public class MainMenuManager : MonoBehaviour
     {
         _isHost = isHost;
         _mainMenuPannel.SetActive(false);
+        CharacterSelection.Instance.SetCharacterSelection(_isHost);
         _director.Play();
     }
 
@@ -60,7 +61,6 @@ public class MainMenuManager : MonoBehaviour
     private void OnTimelineStopped(PlayableDirector director)
     {
         _characterSelectionPannel.SetActive(true);
-        CharacterSelection.Instance.SetCharacterSelection(_isHost);
 
         _characterSelectionCamera.Priority = 20;
         _townCamera.Priority = 10;

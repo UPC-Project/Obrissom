@@ -762,7 +762,7 @@ namespace Obrissom.Enemy
             && player.IsTargetable;
         }
 
-        private static bool IsAlive(PlayerCombat player) => player._health.Value > 0f;
+        private static bool IsAlive(PlayerCombat player) => player.health.Value > 0f;
 
         // Gizmos
 

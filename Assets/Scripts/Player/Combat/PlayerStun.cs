@@ -45,13 +45,13 @@ namespace Obrissom.Player
             _isStunned.OnValueChanged += OnStunnedChanged;
             if (_isStunned.Value) ShowEffect(true);
 
-            if (IsServer) _playerCombat._isDead.OnValueChanged += OnDeadChanged;
+            if (IsServer) _playerCombat.isDead.OnValueChanged += OnDeadChanged;
         }
 
         public override void OnNetworkDespawn()
         {
             _isStunned.OnValueChanged -= OnStunnedChanged;
-            if (IsServer) _playerCombat._isDead.OnValueChanged -= OnDeadChanged;
+            if (IsServer) _playerCombat.isDead.OnValueChanged -= OnDeadChanged;
         }
 
         /// Server only. A longer stun replaces a shorter one.
