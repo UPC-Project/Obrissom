@@ -12,24 +12,24 @@ namespace Obrissom.Player
         #region
         [Header("Actual health and resource")]
         [Min(0)]
-        public NetworkVariable<float> _health =
+        public NetworkVariable<float> health =
             new(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
         [Min(0)]
-        public NetworkVariable<float> _resource =
+        public NetworkVariable<float> resource =
             new(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server); // Mana / Stamina / Fury, etc
 
         [Header("Targeting and Invulnerability")]
-        public NetworkVariable<bool> _isInvulnerable = new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
-        public NetworkVariable<bool> _isTargetable = new(true, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+        public NetworkVariable<bool> isInvulnerable = new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+        public NetworkVariable<bool> isTargetable = new(true, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
         [Header("Identity")]
-        public NetworkVariable<FixedString64Bytes> _playerName =
+        public NetworkVariable<FixedString64Bytes> playerName =
             new(default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
-        public NetworkVariable<PlayerClass> _playerClass =
+        public NetworkVariable<PlayerClass> playerClass =
             new(PlayerClass.Tank, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
         [Header("Death")]
-        public NetworkVariable<bool> _isDead = new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+        public NetworkVariable<bool> isDead = new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
         // Components
         private PlayerRespawn _playerRespawn;
@@ -60,28 +60,28 @@ namespace Obrissom.Player
 
         public void SetPlayerIdentity(string playerName, PlayerClass playerClass)
         {
-            _playerName.Value = playerName ?? "";
-            _playerClass.Value = playerClass;
+            this.playerName.Value = playerName ?? "";
+            this.playerClass.Value = playerClass;
         }
 
         public override void OnNetworkSpawn()
         {
             if (IsServer)
             {
-                _resource.Value = _playerStats.maxResource.Value;
-                _health.Value = _playerStats.maxHealth.Value;
+                resource.Value = _playerStats.maxResource.Value;
+                health.Value = _playerStats.maxHealth.Value;
             }
 
             if (IsOwner)
             {
                 _healthAndResourceUI = UI.PlayerUIManager.Instance.GetHealthAndResourceUI();
-                _healthAndResourceUI.UpdateHealth(_health.Value, _playerStats.maxHealth.Value);
-                _healthAndResourceUI.UpdateResource(_resource.Value, _playerStats.maxResource.Value);
+                _healthAndResourceUI.UpdateHealth(health.Value, _playerStats.maxHealth.Value);
+                _healthAndResourceUI.UpdateResource(resource.Value, _playerStats.maxResource.Value);
                 UpdateLowHealthVignette();
 
-                _health.OnValueChanged += OnHealthChanged;
+                health.OnValueChanged += OnHealthChanged;
                 _playerStats.maxHealth.OnValueChanged += OnHealthChanged;
-                _resource.OnValueChanged += OnResourceChanged;
+                resource.OnValueChanged += OnResourceChanged;
                 _playerStats.maxResource.OnValueChanged += OnResourceChanged;
             }
             else
@@ -94,8 +94,8 @@ namespace Obrissom.Player
         {
             if (IsOwner)
             {
-                _health.OnValueChanged -= OnHealthChanged;
-                _resource.OnValueChanged -= OnResourceChanged;
+                health.OnValueChanged -= OnHealthChanged;
+                resource.OnValueChanged -= OnResourceChanged;
             }
             else
             {
@@ -111,7 +111,7 @@ namespace Obrissom.Player
         private void UpdateLowHealthVignette()
         {
             float maxHealth = _playerStats.maxHealth.Value;
-            float healthPercent = maxHealth > 0f ? _health.Value / maxHealth : 0f;
+            float healthPercent = maxHealth > 0f ? health.Value / maxHealth : 0f;
 
             if (healthPercent > 0.5f)
             {
@@ -140,31 +140,31 @@ namespace Obrissom.Player
         public void Update()
         {
 
-            if (!IsServer || _isDead.Value) return;
+            if (!IsServer || isDead.Value) return;
 
-            if (_resource.Value < _playerStats.maxResource.Value)
+            if (resource.Value < _playerStats.maxResource.Value)
             {
-                _resource.Value = Mathf.Min(_resource.Value + _playerStats.resourceRegen * Time.deltaTime, _playerStats.maxResource.Value);
+                resource.Value = Mathf.Min(resource.Value + _playerStats.resourceRegen * Time.deltaTime, _playerStats.maxResource.Value);
             }
 
-            if (_health.Value < _playerStats.maxHealth.Value)
+            if (health.Value < _playerStats.maxHealth.Value)
             {
-                _health.Value = Mathf.Min(_health.Value + _playerStats.healthRegen * Time.deltaTime, _playerStats.maxHealth.Value);
+                health.Value = Mathf.Min(health.Value + _playerStats.healthRegen * Time.deltaTime, _playerStats.maxHealth.Value);
             }
         }
 
-        public void SetInvulnerable(bool value) => _isInvulnerable.Value = value;
-        public void SetTargetable(bool value) => _isTargetable.Value = value;
-        public bool IsTargetable => _isTargetable.Value && !_isDead.Value && _health.Value > 0f;
-        public bool IsDead => _isDead.Value;
+        public void SetInvulnerable(bool value) => isInvulnerable.Value = value;
+        public void SetTargetable(bool value) => isTargetable.Value = value;
+        public bool IsTargetable => isTargetable.Value && !isDead.Value && health.Value > 0f;
+        public bool IsDead => isDead.Value;
 
         public bool TryConsumeResource(int cost, bool consume = true)
         {
-            if (_resource.Value < cost) return false;
+            if (resource.Value < cost) return false;
 
             if (IsServer && consume)
             {
-                _resource.Value -= cost;
+                resource.Value -= cost;
             }
 
             return true;
@@ -172,7 +172,7 @@ namespace Obrissom.Player
 
         public void TakeDamage(float damageAmount, EffectType damageType)
         {
-            if (_isInvulnerable.Value || _isDead.Value) return;
+            if (isInvulnerable.Value || isDead.Value) return;
 
             if (!IsServer) return;
 
@@ -182,10 +182,10 @@ namespace Obrissom.Player
             float finalDamage = damageAmount * (1 - reduction);
 
 
-            _health.Value = Mathf.Max(Mathf.Round(_health.Value - finalDamage), 0f);
+            health.Value = Mathf.Max(Mathf.Round(health.Value - finalDamage), 0f);
 
 
-            if (_health.Value <= 0)
+            if (health.Value <= 0)
             {
                 Die();
             }
@@ -194,8 +194,8 @@ namespace Obrissom.Player
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
         public void HealRpc(float healAmount, bool isCritic)
         {
-            if (!IsServer || _isDead.Value) return;
-            _health.Value = Mathf.Min(_health.Value + healAmount, _playerStats.maxHealth.Value);
+            if (!IsServer || isDead.Value) return;
+            health.Value = Mathf.Min(health.Value + healAmount, _playerStats.maxHealth.Value);
 
             _healPopUp.ShowPopUpClientRpc(healAmount.ToString(), isCritic);
         }
@@ -203,8 +203,8 @@ namespace Obrissom.Player
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
         public void RestoreResourceRpc(float amount)
         {
-            if (!IsServer || _isDead.Value) return;
-            _resource.Value = Mathf.Min(_resource.Value + amount, _playerStats.maxResource.Value);
+            if (!IsServer || isDead.Value) return;
+            resource.Value = Mathf.Min(resource.Value + amount, _playerStats.maxResource.Value);
         }
 
         public (int, bool) CalculatePhysicalDamage(int minAttackDamage, int maxAttackDamage)
@@ -270,24 +270,24 @@ namespace Obrissom.Player
         // Server only. Resting at a bonfire
         public void RestoreHealthAndResource()
         {
-            if (!IsServer || _isDead.Value) return;
+            if (!IsServer || isDead.Value) return;
 
-            _health.Value = _playerStats.maxHealth.Value;
-            _resource.Value = _playerStats.maxResource.Value;
+            health.Value = _playerStats.maxHealth.Value;
+            resource.Value = _playerStats.maxResource.Value;
         }
 
         public void Revive(float fraction)
         {
-            if (!IsServer || !_isDead.Value) return;
+            if (!IsServer || !isDead.Value) return;
 
-            _health.Value = Mathf.Max(1f, Mathf.Round(_playerStats.maxHealth.Value * fraction));
-            _resource.Value = _playerStats.maxResource.Value * fraction;
-            _isDead.Value = false;
+            health.Value = Mathf.Max(1f, Mathf.Round(_playerStats.maxHealth.Value * fraction));
+            resource.Value = _playerStats.maxResource.Value * fraction;
+            isDead.Value = false;
         }
 
         private void Die()
         {
-            _isDead.Value = true;
+            isDead.Value = true;
 
             if (_playerRespawn != null) _playerRespawn.OnDowned();
             else Debug.LogWarning($"[PlayerCombat] {name} has no PlayerRespawn, the player will stay dead.");

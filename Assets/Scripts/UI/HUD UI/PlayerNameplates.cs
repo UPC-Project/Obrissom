@@ -77,7 +77,7 @@ namespace Obrissom.UI
             foreach (var pair in _nameplates)
             {
                 if (pair.Key == null || !pair.Key.IsSpawned) _gone.Add(pair.Key);
-                else pair.Value.Label.text = pair.Key._playerName.Value.ToString();
+                else pair.Value.Label.text = pair.Key.playerName.Value.ToString();
             }
 
             foreach (PlayerCombat player in _gone)

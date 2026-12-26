@@ -104,7 +104,7 @@ namespace Obrissom.Player
             if (IsServer) SetRespawnPoint(transform.position, transform.rotation);
             if (IsOwner)
             {
-                _playerCombat._isDead.OnValueChanged += OnDeadChanged;
+                _playerCombat.isDead.OnValueChanged += OnDeadChanged;
                 ResetOwnerTimer();
                 DownedUI.Instance?.Bind(this);
             }
@@ -117,7 +117,7 @@ namespace Obrissom.Player
             if (IsServer) StopReviving(false);
             if (IsOwner)
             {
-                _playerCombat._isDead.OnValueChanged -= OnDeadChanged;
+                _playerCombat.isDead.OnValueChanged -= OnDeadChanged;
                 DownedUI.Instance?.HideDowned();
                 DownedUI.Instance?.HideRevivePrompt();
             }

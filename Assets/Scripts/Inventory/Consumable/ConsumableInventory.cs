@@ -20,6 +20,7 @@ namespace Obrissom.Player.Inventory
         public event Action OnConsumablesChanged;
 
         private PlayerCombat _playerCombat;
+        private PlayerStats _playerStats;
         private InventorySlot _consumableSlot1;
         private InventorySlot _consumableSlot2;
         private InventorySlot _consumableSlot3;
@@ -53,6 +54,7 @@ namespace Obrissom.Player.Inventory
         {
             _inventory = inventory;
             _playerCombat = _inventory != null ? _inventory.GetComponent<PlayerCombat>() : null;
+            _playerStats = _inventory != null ? _inventory.GetComponent<PlayerStats>() : null;
         }
 
         /// <summary>
@@ -205,12 +207,12 @@ namespace Obrissom.Player.Inventory
         /// </summary>
         public bool UseConsumable(int consumableSlotIndex)
         {
-            if (_playerCombat == null || !_playerCombat.IsOwner) return false;
+            if (_playerCombat == null || _playerStats == null || !_playerCombat.IsOwner) return false;
 
             InventorySlot slot = GetSlotByIndex(consumableSlotIndex);
             if (slot == null || slot.IsEmpty) return false;
 
-            ApplyConsumableEffects(slot.item);
+            if (!ApplyConsumableEffects(slot.item)) return false;
 
             slot.RemoveQuantity(1);
             if (slot.quantity <= 0)
@@ -234,22 +236,32 @@ namespace Obrissom.Player.Inventory
             };
         }
 
-        private void ApplyConsumableEffects(Item item)
+        private bool ApplyConsumableEffects(Item item)
         {
-            if (item.consumableEffects == null) return;
+            if (item.consumableEffects == null) return false;
+            bool applied = false;
 
             foreach (Item.ConsumableEffect effect in item.consumableEffects)
             {
                 switch (effect.EffectType)
                 {
                     case Item.ConsumableEffectType.RestoreHealth:
-                        _playerCombat.HealRpc(effect.Value, false);
+                        if (_playerCombat.health.Value < _playerStats.maxHealth.Value)
+                        {
+                            _playerCombat.HealRpc(effect.Value, false);
+                            applied = true;
+                        }
                         break;
                     case Item.ConsumableEffectType.RestoreResource:
-                        _playerCombat.RestoreResourceRpc(effect.Value);
+                        if (_playerCombat.resource.Value < _playerStats.maxResource.Value)
+                        {
+                            _playerCombat.RestoreResourceRpc(effect.Value);
+                            applied = true;
+                        }
                         break;
                 }
             }
+            return applied;
         }
 
         private void OnUseSlot1(InputAction.CallbackContext ctx) => UseConsumable(0);

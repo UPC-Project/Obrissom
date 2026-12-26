@@ -73,12 +73,12 @@ namespace Obrissom.UI
             GameObject go = Instantiate(_allyHealthPrefab, _container);
             AllyHealthEntry entry = go.GetComponent<AllyHealthEntry>();
 
-            _iconsMap.TryGetValue(ally._playerClass.Value, out ClassIconEntry icons);
+            _iconsMap.TryGetValue(ally.playerClass.Value, out ClassIconEntry icons);
             entry.Setup(
                 icons.icon,
                 icons.damagedIcon,
-                ally._playerName.Value.ToString(),
-                ally._health.Value,
+                ally.playerName.Value.ToString(),
+                ally.health.Value,
                 ally.Stats.maxHealth.Value
             );
 
@@ -86,13 +86,13 @@ namespace Obrissom.UI
             {
                 Entry = entry,
                 OnHealthChanged = (_, newHealth) => entry.UpdateHealth(newHealth, ally.Stats.maxHealth.Value),
-                OnMaxHealthChanged = (_, newMax) => entry.UpdateHealth(ally._health.Value, newMax),
+                OnMaxHealthChanged = (_, newMax) => entry.UpdateHealth(ally.health.Value, newMax),
                 OnNameChanged = (_, newName) => entry.UpdateName(newName.ToString())
             };
 
-            ally._health.OnValueChanged += binding.OnHealthChanged;
+            ally.health.OnValueChanged += binding.OnHealthChanged;
             ally.Stats.maxHealth.OnValueChanged += binding.OnMaxHealthChanged;
-            ally._playerName.OnValueChanged += binding.OnNameChanged;
+            ally.playerName.OnValueChanged += binding.OnNameChanged;
 
             _allies[ally] = binding;
         }
@@ -102,9 +102,9 @@ namespace Obrissom.UI
             if (ally == null || !_allies.TryGetValue(ally, out AllyBinding binding))
                 return;
 
-            ally._health.OnValueChanged -= binding.OnHealthChanged;
+            ally.health.OnValueChanged -= binding.OnHealthChanged;
             ally.Stats.maxHealth.OnValueChanged -= binding.OnMaxHealthChanged;
-            ally._playerName.OnValueChanged -= binding.OnNameChanged;
+            ally.playerName.OnValueChanged -= binding.OnNameChanged;
 
             if (binding.Entry != null)
                 Destroy(binding.Entry.gameObject);
@@ -117,9 +117,9 @@ namespace Obrissom.UI
             foreach (var kvp in _allies)
             {
                 if (kvp.Key == null) continue;
-                kvp.Key._health.OnValueChanged -= kvp.Value.OnHealthChanged;
+                kvp.Key.health.OnValueChanged -= kvp.Value.OnHealthChanged;
                 kvp.Key.Stats.maxHealth.OnValueChanged -= kvp.Value.OnMaxHealthChanged;
-                kvp.Key._playerName.OnValueChanged -= kvp.Value.OnNameChanged;
+                kvp.Key.playerName.OnValueChanged -= kvp.Value.OnNameChanged;
             }
             _allies.Clear();
 
