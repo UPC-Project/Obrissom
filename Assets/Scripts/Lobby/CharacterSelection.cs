@@ -76,6 +76,11 @@ public class CharacterSelection : MonoBehaviour
         {
             bool isSelected = data.ClassType == targetClass;
             data.Model.SetActive(isSelected);
+            if (isSelected)
+            {
+                Animator animator = data.Model.GetComponentInChildren<Animator>();
+                animator.Update(0f);
+            }
             data.Button.image.sprite = isSelected
                 ? data.Button.spriteState.selectedSprite
                 : data.NormalSprite;
@@ -110,14 +115,15 @@ public class CharacterSelection : MonoBehaviour
 
     public void SetCharacterSelection(bool isHost)
     {
+        PlayerClass randomClass = _classes[Random.Range(0, _classes.Count)].ClassType;
+        SelectClass(randomClass);
+        
         _hostPanel.SetActive(isHost);
         _clientPanel.SetActive(!isHost);
         _connectingText.SetActive(false);
         _errorText.gameObject.SetActive(false);
         SetClassButtonsInteractable(true);
 
-        PlayerClass randomClass = _classes[Random.Range(0, _classes.Count)].ClassType;
-        SelectClass(randomClass);
     }
 
     // toggle within description and skills information

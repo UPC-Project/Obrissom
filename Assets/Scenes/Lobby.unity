@@ -1591,6 +1591,70 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4605830460813442793, guid: 7bf59f001a73be9479ecf07f8b9d5c16, type: 3}
   m_PrefabInstance: {fileID: 87473327}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &91247410
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 91247412}
+  - component: {fileID: 91247411}
+  m_Layer: 5
+  m_Name: Main Menu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &91247411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91247410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 0
+  m_Spacing: 300
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!224 &91247412
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91247410}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1637056716}
+  - {fileID: 1714603924}
+  m_Father: {fileID: 1202260509}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 80}
+  m_SizeDelta: {x: -1000, y: -240}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &94287067
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1677,6 +1741,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (27)
@@ -1742,6 +1814,10 @@ PrefabInstance:
     - target: {fileID: 8165604305059685596, guid: 6a8a7ce12bba08441b5024169ba1f9ef, type: 3}
       propertyPath: m_Name
       value: shared_stone_pillar_07
+      objectReference: {fileID: 0}
+    - target: {fileID: 8165604305059685596, guid: 6a8a7ce12bba08441b5024169ba1f9ef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8798306848903790182, guid: 6a8a7ce12bba08441b5024169ba1f9ef, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2175,6 +2251,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -3150,6 +3234,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (3)
@@ -3924,6 +4016,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (32)
@@ -4187,6 +4287,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -4539,6 +4647,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -5007,6 +5123,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (15)
@@ -5174,6 +5298,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -5890,6 +6022,7 @@ PlayableDirector:
     m_References:
     - 38f508ace69dc8b42baeed9a55044f63: {fileID: 1225815703}
     - 5894d98835e9bb74f9830425abed333a: {fileID: 537804961}
+    - 6c1542627c0ddde489b0880418f68189: {fileID: 809371506}
     - 4eb48caaabe0ce74db576cf0374802e5: {fileID: 809371506}
     - c3bf8809814016e41aafb73e4813dbc7: {fileID: 537804961}
 --- !u!114 &406336452
@@ -5964,7 +6097,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef3ab648c9d94844b893039d3d0f3d6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyManager
-  _mainMenuPannel: {fileID: 1714603923}
+  _mainMenuPannel: {fileID: 91247410}
   _characterSelectionPannel: {fileID: 953295677}
   _director: {fileID: 406336451}
   _characterSelectionCamera: {fileID: 809371506}
@@ -6007,6 +6140,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -7207,6 +7348,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double
@@ -8363,6 +8512,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (16)
@@ -8440,6 +8597,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -9111,6 +9276,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (14)
@@ -9698,6 +9871,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (7)
@@ -9837,6 +10018,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -11487,6 +11676,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (8)
@@ -11626,6 +11823,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -12289,6 +12494,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (23)
@@ -12617,6 +12830,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -13036,6 +13257,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (11)
@@ -13299,6 +13528,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -13851,6 +14088,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -14629,17 +14874,17 @@ MonoBehaviour:
       TangentIn:
         x: 0
         y: 0
-        z: -27.717558
+        z: -29.909609
       TangentOut:
         x: 0
         y: 0
         z: 7.966179
       Rotation:
         value:
-          x: -0.07352697
-          y: 0.9899652
-          z: -0.029576702
-          w: -0.11699511
+          x: -0.06606914
+          y: 0.948782
+          z: -0.04247312
+          w: -0.30601248
     m_MetaData:
     - Mode: 3
       Tension: 0.5
@@ -15400,6 +15645,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -16315,7 +16568,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1714603924}
+  - {fileID: 91247412}
   - {fileID: 953295678}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -16558,7 +16811,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1225815699}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.06343057, y: 0.86411744, z: -0.112689525, w: -0.48639354}
+  m_LocalRotation: {x: -0.06393743, y: 0.8665809, z: -0.1151069, w: -0.48135224}
   m_LocalPosition: {x: 219, y: 75, z: 532}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -16711,6 +16964,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -18425,6 +18686,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (10)
@@ -19080,7 +19349,7 @@ Transform:
   m_GameObject: {fileID: 1441310985}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 35.57, y: -1.8, z: -5.89}
+  m_LocalPosition: {x: 37.429, y: -1.8, z: -5.862}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19401,6 +19670,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -20633,6 +20910,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (30)
@@ -21529,6 +21814,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5077392621387784680, guid: fddc1286ed7e92f4f9aee3908c861585, type: 3}
   m_PrefabInstance: {fileID: 1635443256}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1637056715
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1637056716}
+  - component: {fileID: 1637056718}
+  - component: {fileID: 1637056717}
+  m_Layer: 5
+  m_Name: Obrissom logo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1637056716
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1637056715}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 91247412}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1637056717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1637056715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: a6afe2dcc514138113f45015ffb54f22, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1637056718
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1637056715}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1637965706
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21749,6 +22109,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (2)
@@ -21915,6 +22283,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -22432,6 +22808,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (9)
@@ -22509,6 +22893,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -22787,7 +23179,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1714603923}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -22796,12 +23188,12 @@ RectTransform:
   - {fileID: 504556665}
   - {fileID: 584903681}
   - {fileID: 1949606292}
-  m_Father: {fileID: 1202260509}
+  m_Father: {fileID: 91247412}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -125}
-  m_SizeDelta: {x: -1200, y: -650}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1714603925
 MonoBehaviour:
@@ -22903,7 +23295,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 30.45}
+  m_SizeDelta: {x: 0, y: 44.29}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1722502378
 MonoBehaviour:
@@ -22952,7 +23344,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 22
+  m_fontSize: 32
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -23489,6 +23881,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
@@ -26760,6 +27160,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (26)
@@ -27399,6 +27807,14 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
       value: ruraltown_street_lamp_double (24)
@@ -27597,6 +28013,14 @@ PrefabInstance:
     - target: {fileID: 2482109929990151874, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Shadows.m_Type
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642652319256796653, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330296760371461402, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8355247274410277376, guid: 48ee4e01920f0924c9cb3825ec20e8ba, type: 3}
       propertyPath: m_Name
